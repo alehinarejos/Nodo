@@ -1,11 +1,15 @@
 {
-  "name": "alife-os",
-  "productName": "ALIFE OS",
-  "author": "ALIFE OS",
+  "name": "nodo",
+  "productName": "Nodo",
+  "author": "Ale Hinarejos",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "ALIFE OS — Aplicación nativa de planificación semanal para desarrolladores (Mac, Windows e iPhone)",
+  "description": "Nodo — Aplicación nativa de planificación semanal para desarrolladores (Mac, Windows e iPhone)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alehinarejos/Nodo.git"
+  },
   "main": "electron/main.cjs",
   "scripts": {
     "dev": "vite --port 5173",
@@ -24,8 +28,8 @@
     "@capacitor/browser": "^7.0.0",
     "@capacitor/core": "^7.1.0",
     "@capacitor/ios": "^7.1.0",
-    "@capgo/capacitor-updater": "^7.53.0",
-    "adm-zip": "^0.5.18",
+    "@capgo/capacitor-updater": "^7.0.0",
+    "adm-zip": "^0.5.16",
     "lucide-react": "^0.475.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
@@ -43,8 +47,8 @@
     "vite": "^6.2.0"
   },
   "build": {
-    "appId": "com.alife.os",
-    "productName": "ALIFE OS",
+    "appId": "com.alehinarejos.nodo",
+    "productName": "Nodo",
     "files": [
       "dist/**/*",
       "electron/**/*",
@@ -61,20 +65,16 @@
       "target": [
         {
           "target": "dmg",
-          "arch": [
-            "arm64"
-          ]
+          "arch": ["arm64"]
         },
         {
           "target": "dir",
-          "arch": [
-            "arm64"
-          ]
+          "arch": ["arm64"]
         }
       ]
     },
     "dmg": {
-      "title": "ALIFE OS",
+      "title": "Nodo",
       "backgroundColor": "#0b0b0f"
     },
     "win": {
@@ -82,15 +82,11 @@
       "target": [
         {
           "target": "nsis",
-          "arch": [
-            "x64"
-          ]
+          "arch": ["x64"]
         },
         {
           "target": "portable",
-          "arch": [
-            "x64"
-          ]
+          "arch": ["x64"]
         }
       ]
     },
@@ -99,7 +95,7 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "ALIFE OS"
+      "shortcutName": "Nodo"
     }
   }
 }

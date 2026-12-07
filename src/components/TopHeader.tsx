@@ -59,7 +59,7 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
       {(isElectronMac || isElectronWin) && (
         <div className="app-drag-region flex h-7 w-full items-center justify-center">
           <span className="text-[11px] font-medium tracking-wide text-zinc-600">
-            ALIFE OS · v{CURRENT_BUNDLE_VERSION}
+            Nodo · v{CURRENT_BUNDLE_VERSION}
           </span>
         </div>
       )}
@@ -80,14 +80,14 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
                 boxShadow: '0 6px 20px -4px rgba(255, 45, 95, 0.55)'
               }}
             >
-              <span className="text-sm font-black tracking-tighter text-white">
-                A·OS
+              <span className="text-base font-black tracking-tighter text-white">
+                N·
               </span>
             </div>
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-lg font-bold tracking-tight text-white leading-none">
-                  ALIFE OS
+                  Nodo
                 </h1>
                 <span className="rounded-full bg-white/[0.06] px-2 py-0.5 text-[10px] font-medium text-zinc-400 tabular-nums">
                   v{CURRENT_BUNDLE_VERSION}

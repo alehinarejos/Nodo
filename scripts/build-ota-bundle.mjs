@@ -15,7 +15,7 @@ fs.mkdirSync(releaseDir, { recursive: true });
 const zip = new AdmZip();
 zip.addLocalFolder(distDir, '');
 
-const outZip = path.join(releaseDir, 'alife-ota-bundle.zip');
+const outZip = path.join(releaseDir, 'nodo-ota-bundle.zip');
 zip.writeZip(outZip);
 
-console.log(`✓ Paquete OTA v${pkg.version} generado en: ${outZip}`);
+console.log(`✓ Paquete OTA Nodo v${pkg.version} generado en: ${outZip}`);

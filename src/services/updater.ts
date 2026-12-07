@@ -6,7 +6,9 @@ declare const __APP_VERSION__: string;
 export const CURRENT_BUNDLE_VERSION =
   typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '1.0.0';
 
-const UPDATER_CONFIG_KEY = 'alife_os_updater_config_v1';
+export const DEFAULT_GITHUB_REPO = 'alehinarejos/Nodo';
+
+const UPDATER_CONFIG_KEY = 'nodo_updater_config_v1';
 
 export interface UpdaterConfig {
   /** e.g. "alehinarejos/alife" */
@@ -35,13 +37,13 @@ export interface ReleaseUpdateInfo {
 export function loadUpdaterConfig(): UpdaterConfig {
   const envRepo =
     (import.meta as unknown as { env?: Record<string, string> }).env
-      ?.VITE_GITHUB_REPO || '';
+      ?.VITE_GITHUB_REPO || DEFAULT_GITHUB_REPO;
   try {
     const raw = localStorage.getItem(UPDATER_CONFIG_KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as Partial<UpdaterConfig>;
       return {
-        githubRepo: parsed.githubRepo ?? envRepo,
+        githubRepo: (parsed.githubRepo || '').trim() || envRepo,
         githubToken: parsed.githubToken ?? '',
         autoCheckOnStartup: parsed.autoCheckOnStartup ?? true,
         lastCheckedAt: parsed.lastCheckedAt
@@ -145,7 +147,10 @@ export async function checkForGitHubUpdate(
   const hasUpdate = compareVersions(latestVersion, CURRENT_BUNDLE_VERSION) > 0;
 
   const assets = release.assets || [];
-  const otaAsset = assets.find((a) => a.name === 'alife-ota-bundle.zip');
+  const otaAsset = assets.find(
+    (a) =>
+      a.name === 'nodo-ota-bundle.zip' || a.name === 'alife-ota-bundle.zip'
+  );
 
   const isMac =
     window.alifeNative?.platform === 'darwin' ||
@@ -169,7 +174,7 @@ export async function checkForGitHubUpdate(
     hasUpdate,
     currentVersion: CURRENT_BUNDLE_VERSION,
     latestVersion,
-    releaseTitle: release.name || `ALIFE OS v${latestVersion}`,
+    releaseTitle: release.name || `Nodo v${latestVersion}`,
     releaseNotes: release.body || '',
     publishedAt: release.published_at,
     htmlUrl: release.html_url,
@@ -188,7 +193,7 @@ export async function applyOtaUpdate(
 ): Promise<void> {
   if (!update.otaZipUrl) {
     throw new Error(
-      'Este Release no incluye alife-ota-bundle.zip. Puedes descargar el instalador completo.'
+      'Este Release no incluye nodo-ota-bundle.zip. Puedes descargar el instalador completo.'
     );
   }
 

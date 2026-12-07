@@ -124,7 +124,7 @@ function createMainWindow() {
     minHeight: 640,
     backgroundColor: '#000000',
     show: false,
-    title: 'ALIFE OS',
+    title: 'Nodo',
     ...(isMac
       ? {
           titleBarStyle: 'hiddenInset',
@@ -171,13 +171,13 @@ function setupApplicationMenu() {
           {
             label: app.name,
             submenu: [
-              { role: 'about', label: 'Acerca de ALIFE OS' },
+              { role: 'about', label: 'Acerca de Nodo' },
               { type: 'separator' },
-              { role: 'hide', label: 'Ocultar ALIFE OS' },
+              { role: 'hide', label: 'Ocultar Nodo' },
               { role: 'hideOthers', label: 'Ocultar otros' },
               { role: 'unhide', label: 'Mostrar todo' },
               { type: 'separator' },
-              { role: 'quit', label: 'Salir de ALIFE OS' }
+              { role: 'quit', label: 'Salir de Nodo' }
             ]
           }
         ]
@@ -246,7 +246,7 @@ ipcMain.handle(
   'alife:ota-install',
   async (_event, { downloadUrl, version, githubToken }) => {
     const headers = {
-      'User-Agent': 'ALIFE-OS-Updater'
+      'User-Agent': 'Nodo-Updater'
     };
     if (githubToken && githubToken.trim()) {
       headers.Authorization = `Bearer ${githubToken.trim()}`;
@@ -387,14 +387,14 @@ ipcMain.handle(
           res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
           res.end(`<!doctype html>
 <html lang="es">
-<head><meta charset="utf-8"><title>ALIFE OS</title></head>
+<head><meta charset="utf-8"><title>Nodo</title></head>
 <body style="background:#000;color:#fff;font-family:-apple-system,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0">
   <div style="background:#14141a;border:1px solid rgba(255,255,255,0.12);border-radius:22px;padding:32px 40px;text-align:center;max-width:420px">
     <div style="font-size:36px;margin-bottom:10px">${err ? '⚠️' : '✓'}</div>
     <h2 style="margin:0 0 8px;font-size:18px">${
-      err ? 'No se pudo completar el acceso' : 'ALIFE OS conectado con Google'
+      err ? 'No se pudo completar el acceso' : 'Nodo conectado con Google'
     }</h2>
-    <p style="margin:0;color:#a1a1aa;font-size:13px">Ya puedes cerrar esta pestaña y volver a la aplicación nativa ALIFE OS.</p>
+    <p style="margin:0;color:#a1a1aa;font-size:13px">Ya puedes cerrar esta pestaña y volver a la aplicación nativa Nodo.</p>
   </div>
 </body>
 </html>`);

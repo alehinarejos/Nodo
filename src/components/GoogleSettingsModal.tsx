@@ -315,7 +315,7 @@ export const GoogleSettingsModal: React.FC<GoogleSettingsModalProps> = ({
               ) : (
                 <div>
                   <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
-                    Client ID de iOS (Bundle ID: com.alife.os)
+                    Client ID de iOS (Bundle ID: com.alehinarejos.nodo)
                   </label>
                   <input
                     type="text"
@@ -360,7 +360,7 @@ export const GoogleSettingsModal: React.FC<GoogleSettingsModalProps> = ({
                     <span className="text-zinc-200">Aplicación de escritorio</span>. Para{' '}
                     <span className="text-zinc-200 font-semibold">iPhone</span>: tipo{' '}
                     <span className="text-zinc-200">iOS</span> con Bundle ID{' '}
-                    <code className="rounded bg-white/10 px-1 text-emerald-300">com.alife.os</code>.
+                    <code className="rounded bg-white/10 px-1 text-emerald-300">com.alehinarejos.nodo</code>.
                   </li>
                 </ol>
               </div>
@@ -568,7 +568,7 @@ export const GoogleSettingsModal: React.FC<GoogleSettingsModalProps> = ({
                   required
                   value={githubRepo}
                   onChange={(e) => setGithubRepo(e.target.value)}
-                  placeholder="ej: alehinarejos/alife"
+                  placeholder="alehinarejos/Nodo"
                   className="w-full rounded-xl border border-white/10 bg-black/60 px-3.5 py-2.5 text-xs text-white placeholder:text-zinc-600 focus:border-sky-400/50 focus:outline-none font-mono"
                 />
               </div>
@@ -594,7 +594,7 @@ export const GoogleSettingsModal: React.FC<GoogleSettingsModalProps> = ({
                   className="h-4 w-4 accent-sky-400"
                 />
                 <span className="text-xs text-zinc-300">
-                  Buscar nuevas versiones automáticamente al abrir ALIFE OS
+                  Buscar nuevas versiones automáticamente al abrir Nodo
                 </span>
               </label>
 

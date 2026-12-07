@@ -572,7 +572,7 @@ export function useAlifeStore() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `alife-os-backup-${activeWeekKey}.json`;
+    a.download = `nodo-backup-${activeWeekKey}.json`;
     a.click();
     URL.revokeObjectURL(url);
   }, [activeWeekKey, appState]);

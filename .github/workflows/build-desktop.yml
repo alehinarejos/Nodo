@@ -1,4 +1,4 @@
-name: Release OTA (Mac + Windows + iPhone) & Desktop Installers
+name: Release Nodo OTA (Mac + Windows + iPhone) & Desktop Installers
 
 on:
   workflow_dispatch:
@@ -31,7 +31,7 @@ jobs:
         with:
           generate_release_notes: true
           files: |
-            release/alife-ota-bundle.zip
+            release/nodo-ota-bundle.zip
 
   build-windows:
     name: Build & Attach Windows .exe Installer
@@ -47,7 +47,7 @@ jobs:
       - run: npm run build:win
       - uses: actions/upload-artifact@v4
         with:
-          name: ALIFE-OS-Windows-Installer
+          name: Nodo-Windows-Installer
           path: |
             release/*.exe
       - name: Attach Windows .exe to GitHub Release
@@ -71,7 +71,7 @@ jobs:
       - run: npm run build:mac
       - uses: actions/upload-artifact@v4
         with:
-          name: ALIFE-OS-macOS-DMG
+          name: Nodo-macOS-DMG
           path: |
             release/*.dmg
       - name: Attach macOS .dmg to GitHub Release

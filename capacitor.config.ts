@@ -1,8 +1,8 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'com.alife.os',
-  appName: 'ALIFE OS',
+  appId: 'com.alehinarejos.nodo',
+  appName: 'Nodo',
   webDir: 'dist',
   backgroundColor: '#000000',
   ios: {

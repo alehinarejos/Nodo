@@ -72,7 +72,7 @@ const GOOGLE_SCOPES = [
 ].join(' ');
 
 const TOKEN_STORAGE_KEY = 'alife_google_token_v1';
-const DRIVE_STATE_FILENAME = 'alife-os-state-v1.json';
+const DRIVE_STATE_FILENAME = 'nodo-state-v1.json';
 
 interface CachedToken {
   accessToken: string;
@@ -397,7 +397,7 @@ function buildGoogleEventPayload(
           ? 'Saltado'
           : 'Pendiente'
       }`,
-      'Gestionado con ALIFE OS'
+      'Gestionado con Nodo'
     ]
       .filter(Boolean)
       .join('\n'),

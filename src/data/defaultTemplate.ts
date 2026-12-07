@@ -410,7 +410,7 @@ export const DEFAULT_DEV_TEMPLATE: TemplateItem[] = [
   {
     id: 'tpl-sun-1',
     title: 'Revisión semanal & Planificar lunes',
-    subtitle: 'Sincronizar ALIFE OS con Google',
+    subtitle: 'Sincronizar Nodo con Google',
     category: 'tasks',
     dayIndex: 6,
     startTime: '18:30',
