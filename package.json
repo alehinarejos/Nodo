@@ -75,7 +75,8 @@
     },
     "dmg": {
       "title": "Nodo",
-      "backgroundColor": "#0b0b0f"
+      "backgroundColor": "#0b0b0f",
+      "artifactName": "Nodo-macOS-${arch}.${ext}"
     },
     "win": {
       "icon": "build/icon.png",
@@ -95,7 +96,11 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "Nodo"
+      "shortcutName": "Nodo",
+      "artifactName": "Nodo-Windows-Setup.${ext}"
+    },
+    "portable": {
+      "artifactName": "Nodo-Windows-Portable.${ext}"
     }
   }
 }

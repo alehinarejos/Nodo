@@ -11,7 +11,7 @@ export const DEFAULT_GITHUB_REPO = 'alehinarejos/Nodo';
 const UPDATER_CONFIG_KEY = 'nodo_updater_config_v1';
 
 export interface UpdaterConfig {
-  /** e.g. "alehinarejos/alife" */
+  /** e.g. "alehinarejos/Nodo" */
   githubRepo: string;
   /** Optional GitHub Personal Access Token (only needed if repo is private) */
   githubToken?: string;
@@ -27,7 +27,7 @@ export interface ReleaseUpdateInfo {
   releaseNotes: string;
   publishedAt?: string;
   htmlUrl: string;
-  /** Direct or GitHub API download URL for alife-ota-bundle.zip */
+  /** Direct or GitHub API download URL for nodo-ota-bundle.zip */
   otaZipUrl?: string;
   /** Direct download URL for native .dmg (Mac) or .exe (Windows) if present */
   nativeInstallerUrl?: string;
@@ -42,8 +42,13 @@ export function loadUpdaterConfig(): UpdaterConfig {
     const raw = localStorage.getItem(UPDATER_CONFIG_KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as Partial<UpdaterConfig>;
+      const savedRepo = (parsed.githubRepo || '').trim();
+      const effectiveRepo =
+        !savedRepo || savedRepo.toLowerCase() === 'alehinarejos/alife'
+          ? envRepo
+          : savedRepo;
       return {
-        githubRepo: (parsed.githubRepo || '').trim() || envRepo,
+        githubRepo: effectiveRepo,
         githubToken: parsed.githubToken ?? '',
         autoCheckOnStartup: parsed.autoCheckOnStartup ?? true,
         lastCheckedAt: parsed.lastCheckedAt
@@ -115,7 +120,7 @@ export async function checkForGitHubUpdate(
 
   if (!repo || !repo.includes('/')) {
     throw new Error(
-      'Introduce tu repositorio de GitHub en formato usuario/repositorio (ej: alehinarejos/alife).'
+      'Introduce tu repositorio de GitHub en formato usuario/repositorio (ej: alehinarejos/Nodo).'
     );
   }
 
