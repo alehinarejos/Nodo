@@ -18,8 +18,8 @@
     "ship": "node scripts/ship-release.mjs",
     "electron:start": "electron .",
     "electron:dev": "VITE_DEV_SERVER_URL=http://localhost:5173 electron .",
-    "build:mac": "npm run build && electron-builder --mac",
-    "build:win": "npm run build && electron-builder --win",
+    "build:mac": "npm run build && electron-builder --mac --publish never",
+    "build:win": "npm run build && electron-builder --win --publish never",
     "ios:sync": "npm run build && npx cap sync ios",
     "ios:open": "npx cap open ios"
   },
@@ -63,14 +63,7 @@
       "icon": "build/icon.png",
       "darkModeSupport": true,
       "target": [
-        {
-          "target": "dmg",
-          "arch": ["arm64"]
-        },
-        {
-          "target": "dir",
-          "arch": ["arm64"]
-        }
+        "dmg"
       ]
     },
     "dmg": {
